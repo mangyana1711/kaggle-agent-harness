@@ -60,6 +60,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: harness
+          # Full history (not the default shallow clone): `kit check`
+          # copies the repo's git history for the build, and a shallow
+          # checkout (1 commit) made that clone hang past the 300 s
+          # limit in runs #2 and #3. fetch-depth: 0 fixes it.
+          fetch-depth: 0
 
       - name: Check out the competition kit (google-research/ple)
         uses: actions/checkout@v4
