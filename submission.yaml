@@ -13,7 +13,8 @@
 # limitations under the License.
 
 name: my-harness
-model_api: openai/gpt-4o-mini
+model_api: openai-compatible/deepseek-flash-free
+model_base_url: https://api.teamorouter.com/v1
 install: >-
   npm ci --prefix {src} --no-fund --no-audit
   && uv venv --python 3.12 /opt/harness/venv
