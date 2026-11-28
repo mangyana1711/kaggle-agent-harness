@@ -1,0 +1,85 @@
+# Kit check for the Agent Harness entry, on GitHub Actions.
+#
+# Why this exists: `kit check` needs Docker to build + smoke-test the
+# harness. The GitHub-hosted ubuntu runner already has Docker, so this
+# replaces installing Docker in the VM.
+#
+# What it does NOT do:
+# - It does NOT run the full dev set (`eval/run.py`, 29 tasks). That needs
+#   an HF dataset token, real OpenAI spend, and a non-rate-limited key.
+#   Run that locally / on the PC when the key is healthy.
+# - It does NOT make the entry "ready to submit". The competition only
+#   accepts `google-cloud/<id>` models, so `kit check` never reports an
+#   `openai/<model>` entry ready to submit. This workflow only proves the
+#   harness builds and smoke-tests cleanly.
+#
+# Prerequisites (one-time, by the user — the key never goes in the repo):
+# 1. In the repo: Settings > Secrets and variables > Actions > New secret
+#    named OPENAI_API_KEY, value = the OpenAI key (same one stored in the
+#    vault; it cannot be exported from the vault into GitHub).
+# 2. `submission.yaml` must say `model_api: openai/<model>` (e.g.
+#    `openai/gpt-4o-mini`) for this path. While it still says
+#    `google-cloud/...`, the guard step below fails fast with an
+#    explanation instead of a confusing proxy error — the google-cloud
+#    path needs a Vertex AI proxy on the user's own GCP project (paid),
+#    which this workflow does not set up.
+# 3. The repo is PUBLIC, so never commit a `.env` with the key. The key
+#    only ever travels as the GitHub Secret above. NOTE the fork this
+#    creates at submit time (ple AGENTS.md §6): an `openai/<model>` entry
+#    needs its key in a `.env` committed to a PRIVATE repo with the
+#    PLE-submission GitHub App installed — public repos with `.env` are
+#    rejected. So this Actions path only tests the harness; the real
+#    OpenAI submission needs the repo flipped to private first. The
+#    free alternative is leaving the template unchanged
+#    (`google-cloud/claude-opus-5-5`, no key, no `.env`, public OK) —
+#    its committed artifacts are already that harness's dev-set run.
+#
+# Trigger: manual only (workflow_dispatch), so a push never burns
+# OpenAI quota by accident. Run it from the repo's Actions tab.
+# Known risk at time of writing (2026-11-28 08:27 WIB): the OpenAI key
+# returned HTTP 429 on chat completions, so the smoke test may fail
+# until the limit/quota clears. Check usage at platform.openai.com
+# before re-running.
+
+name: kit-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kit-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - name: Check out this harness repo
+        uses: actions/checkout@v4
+        with:
+          path: harness
+
+      - name: Check out the competition kit (google-research/ple)
+        uses: actions/checkout@v4
+        with:
+          repository: google-research/ple
+          path: ple
+
+      - name: Fail fast unless the entry uses an OpenAI model
+        working-directory: harness
+        run: |
+          MODEL=$(grep '^model_api:' submission.yaml | awk '{print $2}')
+          echo "model_api=$MODEL"
+          case "$MODEL" in
+            openai/*) echo "OK: OpenAI model, kit check can run with the secret key." ;;
+            *) echo "::error::submission.yaml model_api is '$MODEL'. This workflow only tests openai/<model> entries. A google-cloud/<id> entry needs the Vertex AI model proxy (paid, on your own GCP project) — see ple/docs/models.md — so it cannot run here."; exit 1 ;;
+          esac
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run kit check (build + smoke-test the harness)
+        working-directory: ple
+        run: uv run python -m kit check ../harness
