@@ -1,0 +1,329 @@
+{
+ "n_tasks": 29,
+ "dev_score": 0.4912421724137931,
+ "dev_score_ci95": [
+  0.38368386206896554,
+  0.6029880689655173
+ ],
+ "pearson_steps_reward": -0.3524363628201762,
+ "spearman_steps_reward": -0.36500503587389643,
+ "bands": {
+  "under_60": {
+   "n": 6,
+   "mean": 0.4939635,
+   "ci95": [
+    0.22910766666666668,
+    0.7386525
+   ]
+  },
+  "60_99": {
+   "n": 15,
+   "mean": 0.5852412666666668,
+   "ci95": [
+    0.4335119333333333,
+    0.7272556666666666
+   ]
+  },
+  "100_plus": {
+   "n": 8,
+   "mean": 0.312952875,
+   "ci95": [
+    0.167974125,
+    0.457211375
+   ]
+  }
+ },
+ "perfect": [
+  [
+   "backfeed-energization-reply",
+   69
+  ],
+  [
+   "data-center-site-model",
+   39
+  ]
+ ],
+ "zeros": [
+  [
+   "data-hall-mep-routing",
+   124
+  ],
+  [
+   "data-hall-mep-routing-offset",
+   160
+  ],
+  [
+   "foundation-strategy",
+   73
+  ],
+  [
+   "solar-witness-test-package",
+   22
+  ]
+ ],
+ "n_0.2_0.5": 10,
+ "p4": {
+  "n": 23,
+  "min": 0.207792,
+  "max": 0.909091,
+  "two_lowest": [
+   0.207792,
+   0.230769
+  ],
+  "by_grading": {
+   "checks": 9,
+   "rubric": 12,
+   "checks-judge": 2
+  }
+ },
+ "near_dup": {
+  "pearson": -0.20496701619415533,
+  "spearman": -0.11383827109179809,
+  "rate_lt0.4": {
+   "n": 13,
+   "mean": 0.13390647024404767
+  },
+  "rate_ge0.8": {
+   "n": 7,
+   "mean": 0.09403258379319336
+  },
+  "mep": {
+   "data-hall-mep-routing": 50,
+   "data-hall-mep-routing-offset": 41
+  },
+  "perfect": {
+   "backfeed-energization-reply": 9,
+   "data-center-site-model": 1
+  },
+  "takeoff": {
+   "near_dups": 24,
+   "reads": 78,
+   "steps": 151,
+   "reward": 0.382609
+  },
+  "loop_breaker_3x": {
+   "tasks_triggering": 25,
+   "zeros_triggering": 3,
+   "perfect_triggering": 1,
+   "lt0.4_triggering": 11,
+   "ge0.8_triggering": 5
+  }
+ },
+ "first_write": {
+  "n_detected": 29,
+  "pearson_any_write": -0.18965705494866003,
+  "deliverable_write_steps": {
+   "data-hall-mep-routing": 91,
+   "data-hall-mep-routing-offset": 123,
+   "division-26-specifications": 57,
+   "lv-cable-sizing": 57
+  }
+ },
+ "by_domain": {
+  "Civil": {
+   "n": 9,
+   "mean": 0.6170133333333333,
+   "ci95": [
+    0.4266272222222222,
+    0.7802361111111111
+   ]
+  },
+  "Electrical": {
+   "n": 9,
+   "mean": 0.4821825555555555,
+   "ci95": [
+    0.27260955555555555,
+    0.7117348888888889
+   ]
+  },
+  "Mechanical": {
+   "n": 7,
+   "mean": 0.44767799999999996,
+   "ci95": [
+    0.21921685714285713,
+    0.6562724285714285
+   ]
+  },
+  "Structural": {
+   "n": 4,
+   "mean": 0.3048785,
+   "ci95": [
+    0.29325375000000004,
+    0.3159195
+   ]
+  }
+ },
+ "by_grading": {
+  "checks": {
+   "n": 12,
+   "mean": 0.4135899166666667,
+   "ci95": [
+    0.25907725,
+    0.578044
+   ]
+  },
+  "checks-judge": {
+   "n": 3,
+   "mean": 0.40284533333333333,
+   "ci95": [
+    0.0,
+    0.906575
+   ]
+  },
+  "rubric": {
+   "n": 14,
+   "mean": 0.5767434285714286,
+   "ci95": [
+    0.43313399999999996,
+    0.7155633571428571
+   ]
+  }
+ },
+ "headroom": {
+  "zeros_to_0.3": 0.041379310344827586,
+  "zeros_to_0.5": 0.06896551724137931,
+  "band100_to_band60": 0.07511403908045979,
+  "score_if_band100_lifted": 0.5663562114942529
+ },
+ "tokens": {
+  "tasks": [
+   "data-center-site-model",
+   "data-hall-mep-routing",
+   "data-hall-mep-routing-offset"
+  ],
+  "prompt_total": 47269395,
+  "completion_total": 902454,
+  "per_task": {
+   "data-center-site-model": {
+    "prompt": 7373874,
+    "completion": 280691,
+    "cached_frac": 0.9326958936374558,
+    "ratio": 26.270432610949406,
+    "reward": 1.0
+   },
+   "data-hall-mep-routing": {
+    "prompt": 18946901,
+    "completion": 311675,
+    "cached_frac": 0.9614574436209911,
+    "ratio": 60.7905703056068,
+    "reward": 0.0
+   },
+   "data-hall-mep-routing-offset": {
+    "prompt": 20948620,
+    "completion": 310088,
+    "cached_frac": 0.9695193287195052,
+    "ratio": 67.55701607285674,
+    "reward": 0.0
+   }
+  }
+ },
+ "mep_census": {
+  "data-hall-mep-routing": {
+   "deliverable": "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py",
+   "brief_requires_metre_placements": true,
+   "placement_writes_unscaled_mm": true,
+   "first_rack_placement_mm": [
+    2100.0,
+    3000.0,
+    0.0
+   ],
+   "room_m": [
+    27.0,
+    21.0
+   ],
+   "census_fires": true
+  },
+  "data-hall-mep-routing-offset": {
+   "deliverable": "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py",
+   "brief_requires_metre_placements": true,
+   "placement_writes_unscaled_mm": true,
+   "first_rack_placement_mm": [
+    2100.0,
+    3000.0,
+    0.0
+   ],
+   "room_m": [
+    27.0,
+    24.0
+   ],
+   "census_fires": true
+  }
+ },
+ "mep_background": {
+  "racks": 128,
+  "inrow_crahs": 18,
+  "perimeter_crahs": 4,
+  "crahs_total": 22,
+  "ceiling_heads": 63,
+  "inaisle_heads": 16,
+  "rack_typing": true,
+  "sprinkler_heads_total": 79
+ },
+ "done_sanity": {
+  "zeros_caught_by_existence": 2,
+  "zeros_caught_by_done_sanity": 2,
+  "scored_tasks_false_firing": [],
+  "per_zero": {
+   "data-hall-mep-routing": {
+    "deliverable_files": 1,
+    "existence_check_fires": false,
+    "non_final_message": false,
+    "done_sanity_fires": false,
+    "reward": 0.0
+   },
+   "data-hall-mep-routing-offset": {
+    "deliverable_files": 1,
+    "existence_check_fires": false,
+    "non_final_message": false,
+    "done_sanity_fires": false,
+    "reward": 0.0
+   },
+   "foundation-strategy": {
+    "deliverable_files": 0,
+    "existence_check_fires": true,
+    "non_final_message": true,
+    "done_sanity_fires": true,
+    "reward": 0.0
+   },
+   "solar-witness-test-package": {
+    "deliverable_files": 0,
+    "existence_check_fires": true,
+    "non_final_message": true,
+    "done_sanity_fires": true,
+    "reward": 0.0
+   }
+  }
+ },
+ "combined_catch": {
+  "census_fires_both_mep": true,
+  "zeros_caught_total": 4
+ },
+ "pattern3": {
+  "steps": 22,
+  "tools_list_calls": 0,
+  "mcp_mentions": 0,
+  "max_observation_bytes": 42154,
+  "final_message_tail": "'s final message\n\nNow the case tracking in OpenProject. Let me check API access."
+ },
+ "pattern2": {
+  "steps": 73,
+  "tool_call_steps": 72,
+  "tool_calls": 78,
+  "final_message": "[tool call]"
+ },
+ "fire": {
+  "reward": 0.807692,
+  "steps": 65,
+  "open_items": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10
+  ],
+  "hash_mismatch_flagged": true,
+  "docx_flags_12.4_open": true
+ }
+}
