@@ -4,8 +4,10 @@
 Run after reproduce_stats.py:
     python3 analysis/build_figures.py [--root <repo-root>]
 
-Writes figures/figure2-score-vs-cost.png and
-figures/figure3-failure-breakdown.png under the repository root.
+Writes figures/figure2-score-vs-cost.png/.svg and
+figures/figure3-failure-breakdown.png/.svg under the repository root.
+PNGs are the Kaggle Media Gallery uploads; SVGs are the committed
+copies (the GitHub connector cannot store binary files).
 Figure 1 (architecture) is unchanged and not regenerated here.
 """
 
@@ -16,6 +18,7 @@ import sys
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "none"
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
@@ -114,9 +117,10 @@ def main():
     fig.tight_layout()
     p2 = os.path.join(figdir, "figure2-score-vs-cost.png")
     fig.savefig(p2)
+    fig.savefig(p2[:-4] + ".svg")
     plt.close(fig)
     _shrink(p2)
-    print("wrote", p2)
+    print("wrote", p2, "and .svg")
 
     # ---------------- Figure 3: failure breakdown ----------------
     rewards = [r for _, _, r in tasks]
@@ -186,9 +190,10 @@ def main():
     fig.tight_layout()
     p3 = os.path.join(figdir, "figure3-failure-breakdown.png")
     fig.savefig(p3, bbox_inches="tight")
+    fig.savefig(p3[:-4] + ".svg", bbox_inches="tight")
     plt.close(fig)
     _shrink(p3)
-    print("wrote", p3)
+    print("wrote", p3, "and .svg")
 
 
 if __name__ == "__main__":

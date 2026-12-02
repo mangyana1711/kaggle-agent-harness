@@ -64,8 +64,9 @@ competition kit: `python3 analysis/reproduce_stats.py --dev-set <path-to-dev_set
   harness tree digest and per-file blob hashes.
 - `analysis/` — reproduction script, statistics, and results table
   (added after the run; see below).
-- `figures/` — writeup figures (Figure 2/3 regenerated from
-  `analysis/stats.json`).
+- `figures/` — writeup Figures 2/3 as SVG (regenerated from
+  `analysis/stats.json` by `analysis/build_figures.py`, which also
+  writes the PNGs uploaded to the Kaggle Media Gallery).
 - harness sources listed above.
 
 ## Provenance
