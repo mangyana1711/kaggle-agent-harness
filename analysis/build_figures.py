@@ -27,6 +27,18 @@ TAN = "#e0a458"
 GREY = "#444444"
 
 
+def _shrink(path):
+    """Palette-quantize a saved chart PNG in place.
+
+    Flat-colour charts compress well and stay crisp; the smaller file also
+    keeps the figure pushable through the GitHub connector's
+    argument-size limit.
+    """
+    from PIL import Image
+    im = Image.open(path).convert("RGB")
+    im.quantize(colors=128, method=Image.MEDIANCUT).save(path, optimize=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=None)
@@ -103,6 +115,7 @@ def main():
     p2 = os.path.join(figdir, "figure2-score-vs-cost.png")
     fig.savefig(p2)
     plt.close(fig)
+    _shrink(p2)
     print("wrote", p2)
 
     # ---------------- Figure 3: failure breakdown ----------------
@@ -174,6 +187,7 @@ def main():
     p3 = os.path.join(figdir, "figure3-failure-breakdown.png")
     fig.savefig(p3, bbox_inches="tight")
     plt.close(fig)
+    _shrink(p3)
     print("wrote", p3)
 
 
